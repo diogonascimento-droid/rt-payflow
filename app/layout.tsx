@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Bebas_Neue, Ubuntu, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { AppShell } from "@/components/shell/AppShell";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${archivo.variable} ${bebasNeue.variable} ${ubuntu.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

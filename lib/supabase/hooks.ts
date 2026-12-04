@@ -1,48 +1,37 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Lancamento, ContaCadastro, CartaoCadastro, PlataformaCadastro } from "@/lib/types";
-import { listarLancamentos, listarContas, listarCartoes, listarPlataformas } from "./queries";
+import { useEffect } from "react";
+import { Lancamento } from "@/lib/types";
+import { useStore } from "@/lib/store";
 
-function useSupabaseList<T>(fetcher: () => Promise<T[]>) {
-  const [dados, setDados] = useState<T[]>([]);
-  const [carregando, setCarregando] = useState(true);
-  const [erro, setErro] = useState<string | null>(null);
-
-  const recarregar = useCallback(() => {
-    setCarregando(true);
-    setErro(null);
-    fetcher()
-      .then((d) => setDados(d))
-      .catch((e: Error) => setErro(e.message))
-      .finally(() => setCarregando(false));
-  }, [fetcher]);
-
-  useEffect(() => {
-    recarregar();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return { dados, setDados, carregando, erro, recarregar };
-}
+// Os dados vivem no StoreProvider (carregam uma vez e ficam entre as telas).
+// Estes hooks mantêm a mesma assinatura de antes para as telas.
 
 export function useLancamentos() {
-  const r = useSupabaseList<Lancamento>(listarLancamentos);
+  const r = useStore().lancamentos;
+  const { garantir } = r;
+  useEffect(() => garantir(), [garantir]);
   return { lancamentos: r.dados, setLancamentos: r.setDados, carregando: r.carregando, erro: r.erro, recarregar: r.recarregar };
 }
 
 export function useContas() {
-  const r = useSupabaseList<ContaCadastro>(listarContas);
+  const r = useStore().contas;
+  const { garantir } = r;
+  useEffect(() => garantir(), [garantir]);
   return { contas: r.dados, setContas: r.setDados, carregando: r.carregando, erro: r.erro, recarregar: r.recarregar };
 }
 
 export function useCartoes() {
-  const r = useSupabaseList<CartaoCadastro>(listarCartoes);
+  const r = useStore().cartoes;
+  const { garantir } = r;
+  useEffect(() => garantir(), [garantir]);
   return { cartoes: r.dados, setCartoes: r.setDados, carregando: r.carregando, erro: r.erro, recarregar: r.recarregar };
 }
 
 export function usePlataformas() {
-  const r = useSupabaseList<PlataformaCadastro>(listarPlataformas);
+  const r = useStore().plataformas;
+  const { garantir } = r;
+  useEffect(() => garantir(), [garantir]);
   return { plataformas: r.dados, setPlataformas: r.setDados, carregando: r.carregando, erro: r.erro, recarregar: r.recarregar };
 }
 
